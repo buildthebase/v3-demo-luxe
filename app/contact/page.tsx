@@ -39,7 +39,7 @@ function ContactHero() {
     <header className={`inquire-hero ${styles.hero}`}>
       <div className="inquire-hero-copy">
         <h1>Let’s plan something memorable.</h1>
-        <p>Make the process feel quick and effortless</p>
+        <p>Select your experiences, share your event details, and receive a personalized quote tailored to your celebration.</p>
       </div>
       <div className={styles.form} id="begin-inquiry" role="region" aria-label="Plan your event">
         <FlashquotesEmbed inline />
