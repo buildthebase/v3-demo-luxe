@@ -1,6 +1,6 @@
 .foundation-shell main h1 .hero-title-mobile { display: none !important; }
 @media (max-width: 700px) {
-  .foundation-shell main h1:not(#mobile-hero-scale):not(#mobile-hero-wrap):not(#mobile-hero-measure) {
+  .foundation-shell main:not(.inquire-page) h1:not(#mobile-hero-scale):not(#mobile-hero-wrap):not(#mobile-hero-measure) {
     font-size: clamp(1.75rem, 7.2vw, 2rem) !important;
     line-height: 1.12 !important;
     letter-spacing: -.045em !important;

@@ -1,7 +1,13 @@
 :global(.foundation-shell) .page { background-color: var(--color-luxe-ivory); background-image: radial-gradient(rgb(23 22 20 / 5.3%) .55px, transparent .7px); background-size: 4px 4px; }
-:global(.foundation-shell) .page > .hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(2rem, 4vw, 3rem); width: min(calc(100% - 2 * var(--space-page-inline)), 72rem); max-width: none; margin: 0 auto; padding: clamp(2.5rem, 5vw, 5rem) 0 3rem; }
-:global(.foundation-shell) .page .hero > :global(.inquire-hero-copy) { min-width: 0; width: 100%; max-width: none; justify-self: center; padding: 0; text-align: center; }
-:global(.foundation-shell) .page .hero h1 { margin: 0 0 1.25rem; white-space: normal; text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; font-size: clamp(2rem, 3.5vw, 3.25rem) !important; line-height: 1.1 !important; letter-spacing: -.055em; }
+:global(.foundation-shell) .page > .hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(2rem, 4vw, 3rem); width: min(calc(100% - 2 * var(--space-page-inline)), var(--layout-max)); max-width: none; margin: 0 auto; padding: clamp(2.5rem, 5vw, 5rem) 0 3rem; }
+:global(.foundation-shell) .page .hero > :global(.inquire-hero-copy) { container-type: inline-size; min-width: 0; width: 100%; max-width: none; justify-self: center; padding: 0; text-align: center; }
+:global(.foundation-shell) .page .hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.125rem, min(6.25cqi, 1.05rem + 2.25vw), 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
 .hero :global(.inquire-hero-copy) > p:not(:global(.foundation-eyebrow)) { max-width: 64ch; margin: 0 auto; font-size: 1.125rem; line-height: 1.7; }
 .form { min-width: 0; width: min(100%, 28rem); justify-self: center; padding: 0; background: var(--color-luxe-ivory); scroll-margin-top: 8rem; }
 .form :global(.flashquotes-form-frame) { width: 100%; max-width: none; background: transparent; }
@@ -30,7 +36,6 @@
 @media (max-width: 700px) {
   :global(.foundation-shell) .page > .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero > :global(.inquire-hero-copy) { padding-top: 0; }
-  :global(.foundation-shell) .page .hero h1 { font-size: clamp(1.75rem, 7vw, 2.5rem) !important; }
   .hero :global(.inquire-hero-copy) > p:not(:global(.foundation-eyebrow)) { font-size: 1rem; }
   .form { width: 100cqw; max-width: none; margin-inline: calc((100% - 100cqw) / 2); }
   .contactBar { padding: 1.5rem; gap: 1.5rem; }

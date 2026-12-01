@@ -84,7 +84,7 @@ function BabyShowerOverview() {
       <div className="baby-overview-parts">
         <article className="baby-overview-welcome">
           <div className="baby-overview-image"><ResponsiveImage asset={imageAssets.experiences.babyWelcome} fill /></div>
-          <p>WELCOME</p>
+          <p><Link href="/experiences/coffee-bar">Welcome</Link></p>
           <h3>A warm beginning.</h3>
           <p>
             Greet family and friends with Luxe Coffee Bar specialty coffee,
@@ -93,7 +93,7 @@ function BabyShowerOverview() {
         </article>
         <article className="baby-overview-dessert">
           <div className="baby-overview-image"><ResponsiveImage asset={imageAssets.experiences.babyDessert} fill /></div>
-          <p>Dessert moment</p>
+          <p><Link href="/experiences/sweet-cart">Dessert moment</Link></p>
           <h3>Something guests can gather around.</h3>
           <p>
             Gather around Luxe Sweet Cart for freshly prepared Mini Dutch
@@ -103,7 +103,7 @@ function BabyShowerOverview() {
         </article>
         <article className="baby-overview-setting">
           <div className="baby-overview-image"><ResponsiveImage asset={imageAssets.experiences.babySetting} fill /></div>
-          <p>THE SETTING</p>
+          <p><Link href="/experiences/seating-rentals">The setting</Link></p>
           <h3>Room for the celebration to unfold.</h3>
           <p>
             Select Luxe chairs, tables, linens and optional tent rentals can support
@@ -111,11 +111,7 @@ function BabyShowerOverview() {
           </p>
         </article>
       </div>
-      <div className="baby-overview-quote">
-        <QuoteModalTrigger>
-          Get a baby shower quote
-        </QuoteModalTrigger>
-      </div>
+      <ProcessStartAction />
     </section>
   );
 }

@@ -107,6 +107,7 @@ export function HomePage() {
         </dl>
         <HomePositioning />
         <ExperienceSelector
+          cardAlignment="start-mobile"
           id="experience-selector"
           experiences={homeSignatureExperiences}
           heading="Our Core Event Experiences"

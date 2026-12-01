@@ -93,6 +93,7 @@ function SignatureSelectorVideo({
 }
 
 export function ExperienceSelector({
+  cardAlignment,
   experiences = signatureExperiences,
   footer,
   heading = "Choose where the experience begins.",
@@ -100,9 +101,11 @@ export function ExperienceSelector({
   description = "Each experience has its own atmosphere and purpose. Together, they create one cohesive event language.",
   id,
   showDescription = true,
+  showItemLabels = true,
   useItemHeadings = false,
   variant = "default",
 }: {
+  cardAlignment?: "start" | "start-mobile";
   experiences?: readonly SignatureExperience[];
   footer?: ReactNode;
   heading?: ReactNode;
@@ -110,6 +113,7 @@ export function ExperienceSelector({
   description?: string;
   id?: string;
   showDescription?: boolean;
+  showItemLabels?: boolean;
   useItemHeadings?: boolean;
   variant?: "default" | "dark" | "taupe" | "bridal" | "birthday";
 } = {}) {
@@ -154,8 +158,8 @@ export function ExperienceSelector({
           ) : experience.name;
 
           const copy = (
-            <div className={cardStyles.copy} data-service-copy>
-              <span className={cardStyles.label}>{experience.label}</span>
+            <div className={cardStyles.copy} data-service-copy data-alignment={cardAlignment}>
+              {showItemLabels ? <span className={cardStyles.label}>{experience.label}</span> : null}
               {useItemHeadings ? (
                 <h3 className={cardStyles.heading}>{heading}</h3>
               ) : (

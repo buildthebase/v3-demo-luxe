@@ -188,11 +188,13 @@ function CorporateCapabilities() {
 function CorporateExperiences() {
   return (
     <ExperienceSelector
+      cardAlignment="start"
       experiences={corporateExperiences}
       id="corporate-experiences"
       heading="Choose one corporate event service or coordinate all three."
       headingClassName="foundation-wide-heading"
       showDescription={false}
+      showItemLabels={false}
       useItemHeadings
     />
   );

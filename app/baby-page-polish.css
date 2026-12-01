@@ -114,6 +114,12 @@
   margin: 0 0 .75rem;
 }
 
+.baby-overview-parts article > p:first-of-type a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
 .foundation-shell .baby-page .baby-overview-parts h3 {
   max-width: none;
   margin: 0 0 1rem;
@@ -125,22 +131,6 @@
 .foundation-shell .baby-page .baby-overview-parts article > p:last-child {
   max-width: none;
   margin: 0;
-}
-
-.foundation-shell .baby-page .baby-overview-quote {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.75rem;
-}
-
-.foundation-shell .baby-page .baby-overview-quote a {
-  display: inline-flex;
-  align-items: center;
-  gap: .75rem;
-  min-height: 44px;
-  color: inherit;
-  text-underline-offset: .3em;
-  text-decoration: underline;
 }
 
 .foundation-shell .baby-page .baby-settings > div {
