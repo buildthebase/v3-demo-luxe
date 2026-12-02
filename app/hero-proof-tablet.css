@@ -6,6 +6,8 @@
     display: grid;
     grid-column: 1 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
     gap: 0;
     padding: 0;
     margin-block: 0 !important;
@@ -94,4 +96,133 @@
   .foundation-shell main[class] dl:is([class$="-hero-proof"], .sweet-hero-proof, .home-hero-proof-points):has(> div:nth-child(5)) > div { grid-column: span 2; }
   .foundation-shell main[class] dl:is([class$="-hero-proof"], .sweet-hero-proof, .home-hero-proof-points):has(> div:nth-child(5)) > div:nth-child(3) { border-right: 0; }
   .foundation-shell main[class] dl:is([class$="-hero-proof"], .sweet-hero-proof, .home-hero-proof-points):has(> div:nth-child(5)) > div:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--color-rule); }
+}
+
+/* Keep hero summaries readable on phones, including narrow split views. */
+@media (max-width: 700px) {
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] {
+    container-type: inline-size;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+    margin-inline: 0;
+    padding: 0;
+    border-block: 1px solid var(--color-rule);
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    grid-column: auto;
+    gap: .65rem;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 1.25rem clamp(.625rem, 2.5cqi, 1rem);
+    border: 0;
+    text-align: left;
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page) dl[class$="-hero-proof"] > div:nth-child(odd):not(:last-child) {
+    border-right: 1px solid var(--color-rule);
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page) dl[class$="-hero-proof"] > div:nth-child(n + 3) {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page) dl[class$="-hero-proof"] > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] dt {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: clamp(1.125rem, 5.5cqi, 1.6rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+    text-align: inherit;
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] dd {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: .6875rem;
+    line-height: 1.6;
+    letter-spacing: .06em;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+    text-align: inherit;
+  }
+
+  /* Give odd-sized sets an even rhythm with one fact per row. */
+  .foundation-shell main:is(.wedding-page, .baby-page, .bridal-page, .birthday-page, .private-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foundation-shell main:is(.wedding-page, .baby-page, .bridal-page, .birthday-page, .private-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] > div {
+    display: grid;
+    grid-template-columns: minmax(0, var(--proof-title-share, 1.4fr)) minmax(0, 1fr);
+    align-items: center;
+    gap: .75rem;
+    padding-block: .875rem;
+    border-right: 0;
+  }
+
+  .foundation-shell main:is(.wedding-page, .baby-page, .bridal-page, .birthday-page, .private-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] > div + div {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .foundation-shell main:is(.wedding-page, .baby-page, .bridal-page, .birthday-page, .private-page, .coffee-page, .sweet-page) dl[class$="-hero-proof"] dt {
+    font-size: clamp(1.125rem, 5cqi, 1.6rem);
+  }
+
+  .foundation-shell main:is(.coffee-page, .sweet-page) dl.sweet-hero-proof {
+    --proof-title-share: .65fr;
+  }
+
+  .foundation-shell main:is(.coffee-page, .sweet-page) dl.sweet-hero-proof dd > strong {
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+  }
+
+  .foundation-shell main.coffee-page dl.sweet-hero-proof dd.coffee-proof-with-info {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 380px) {
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page) dl[class$="-hero-proof"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page) dl[class$="-hero-proof"] > div:nth-child(odd):not(:last-child) {
+    border-right: 0;
+  }
+
+  .foundation-shell main:is(.wedding-page, .corporate-page, .baby-page, .bridal-page, .birthday-page, .private-page, .activation-page) dl[class$="-hero-proof"] > div + div {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .foundation-shell main:is(.corporate-page, .activation-page) dl[class$="-hero-proof"] dt {
+    font-size: 1.25rem;
+  }
+
+  .foundation-shell main:is(.wedding-page, .baby-page, .bridal-page, .birthday-page, .private-page) dl[class$="-hero-proof"] > div {
+    --proof-title-share: 1.6fr;
+    padding-inline: .375rem;
+  }
 }

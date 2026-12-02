@@ -223,6 +223,10 @@
   transition: opacity 160ms ease, transform 160ms ease;
 }
 
+.coffee-proof-info-copy[aria-hidden="true"] {
+  display: none;
+}
+
 .coffee-proof-info-copy::before {
   position: absolute;
   bottom: 100%;

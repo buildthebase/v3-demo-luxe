@@ -362,7 +362,7 @@
 @media (min-width: 768px) and (max-width: 1000px) {
   /* Event and hub introductions use the same compact photo-and-copy pairing
      as Weddings, rather than a long mobile stack on a much wider screen. */
-  .foundation-shell :is(.experiences-hero, .events-hero, .corporate-hero,
+  .foundation-shell main[class] > :is(.experiences-hero, .events-hero, .corporate-hero,
     .baby-hero, .bridal-hero, .birthday-hero, .private-hero) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 2rem;
