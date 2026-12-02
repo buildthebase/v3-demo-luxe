@@ -94,7 +94,7 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: process.env.NODE_ENV === "development" ? undefined : new URL(siteUrl),
   applicationName: siteConfig.name,
   title,
   description,
